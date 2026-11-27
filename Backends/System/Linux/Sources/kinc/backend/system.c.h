@@ -284,6 +284,11 @@ int kinc_hardware_threads(void) {
 #include <xkbcommon/xkbcommon.h>
 
 int xkb_to_kinc(xkb_keysym_t symbol) {
+	// xkb_state_key_get_one_sym applies the current modifiers, so with Shift
+	// held, letters arrive as XKB_KEY_A..XKB_KEY_Z. Normalize to lowercase so
+	// key down/up always map to the same key regardless of Shift.
+	if (symbol >= XKB_KEY_A && symbol <= XKB_KEY_Z)
+		symbol += XKB_KEY_a - XKB_KEY_A;
 #define KEY(xkb, kinc)                                                                                                                                         \
 	case xkb:                                                                                                                                                  \
 		return kinc;

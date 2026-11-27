@@ -392,6 +392,10 @@ void wl_pointer_handle_axis_discrete(void *data, struct wl_pointer *wl_pointer, 
 
 void wl_pointer_handle_axis_value120(void *data, struct wl_pointer *wl_pointer, uint32_t axis, int32_t value120) {}
 
+void wl_pointer_handle_axis_relative_direction(void *data, struct wl_pointer *wl_pointer, uint32_t axis, uint32_t direction) {}
+
+void wl_pointer_handle_warp(void *data, struct wl_pointer *wl_pointer, wl_fixed_t surface_x, wl_fixed_t surface_y) {}
+
 static const struct wl_pointer_listener wl_pointer_listener = {wl_pointer_handle_enter,         wl_pointer_handle_leave, wl_pointer_handle_motion,
                                                                wl_pointer_handle_button,        wl_pointer_handle_axis,
 #ifdef WL_POINTER_FRAME_SINCE_VERSION
@@ -407,7 +411,13 @@ static const struct wl_pointer_listener wl_pointer_listener = {wl_pointer_handle
                                                                wl_pointer_handle_axis_discrete,
 #endif
 #ifdef WL_POINTER_AXIS_VALUE120_SINCE_VERSION
-                                                               wl_pointer_handle_axis_value120
+                                                               wl_pointer_handle_axis_value120,
+#endif
+#ifdef WL_POINTER_AXIS_RELATIVE_DIRECTION_SINCE_VERSION
+                                                               wl_pointer_handle_axis_relative_direction,
+#endif
+#ifdef WL_POINTER_WARP_SINCE_VERSION
+                                                               wl_pointer_handle_warp
 #endif
 };
 
